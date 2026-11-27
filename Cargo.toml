@@ -1,4 +1,4 @@
-﻿[package]
+[package]
 name = "rustdesk"
 version = "1.5.3"
 authors = ["rustdesk <info@rustdesk.com>"]
@@ -306,9 +306,9 @@ debug = 1
 debug-assertions = false
 
 [patch."https://github.com/rustdesk-org/hwcodec"]
-hwcodec = { path = "_stubs/hwcodec" }
+hwcodec = { path = "../_stubs/hwcodec" }
 
 [patch."https://github.com/rustdesk-org/wezterm"]
-portable-pty = { path = "_native/wezterm-sparse/pty" }
-filedescriptor = { path = "_native/wezterm-sparse/filedescriptor" }
+portable-pty = { path = "../_native/wezterm-sparse/pty" }
+filedescriptor = { path = "../_native/wezterm-sparse/filedescriptor" }
 
