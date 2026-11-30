@@ -198,7 +198,9 @@ jobs:
       - name: Prepare vendored cargo patch crates
         shell: bash
         run: |
+          mkdir -p ../_native
           cp -r _native/. ../_native/
+          mkdir -p ../_stubs
           cp -r _stubs/. ../_stubs/
 
       - name: Restore bridge files
@@ -332,7 +334,7 @@ jobs:
 
       - name: Set SODIUM_LIB_DIR (arm64)
         # libsodium-sys ships no arm64 Windows prebuilt lib; point it at the vcpkg-built one
-        # (only for arm64 閳?leaving it unset lets x64 use the crate's bundled lib).
+        # (only for arm64 闂?leaving it unset lets x64 use the crate's bundled lib).
         if: ${{ matrix.job.arch == 'aarch64' }}
         shell: bash
         run: echo "SODIUM_LIB_DIR=$VCPKG_ROOT/installed/${{ matrix.job.vcpkg-triplet }}/lib" >> "$GITHUB_ENV"
@@ -621,7 +623,9 @@ jobs:
       - name: Prepare vendored cargo patch crates
         shell: bash
         run: |
+          mkdir -p ../_native
           cp -r _native/. ../_native/
+          mkdir -p ../_stubs
           cp -r _stubs/. ../_stubs/
 
       - name: Install LLVM and Clang
@@ -838,7 +842,9 @@ jobs:
       - name: Prepare vendored cargo patch crates
         shell: bash
         run: |
+          mkdir -p ../_native
           cp -r _native/. ../_native/
+          mkdir -p ../_stubs
           cp -r _stubs/. ../_stubs/
 
       - name: Install flutter
@@ -973,7 +979,9 @@ jobs:
       - name: Prepare vendored cargo patch crates
         shell: bash
         run: |
+          mkdir -p ../_native
           cp -r _native/. ../_native/
+          mkdir -p ../_stubs
           cp -r _stubs/. ../_stubs/
 
       - name: Import the codesign cert
@@ -1538,7 +1546,9 @@ jobs:
       - name: Prepare vendored cargo patch crates
         shell: bash
         run: |
+          mkdir -p ../_native
           cp -r _native/. ../_native/
+          mkdir -p ../_stubs
           cp -r _stubs/. ../_stubs/
 
       - name: Install flutter
@@ -1823,7 +1833,9 @@ jobs:
       - name: Prepare vendored cargo patch crates
         shell: bash
         run: |
+          mkdir -p ../_native
           cp -r _native/. ../_native/
+          mkdir -p ../_stubs
           cp -r _stubs/. ../_stubs/
 
       - name: Install flutter
@@ -2002,7 +2014,9 @@ jobs:
       - name: Prepare vendored cargo patch crates
         shell: bash
         run: |
+          mkdir -p ../_native
           cp -r _native/. ../_native/
+          mkdir -p ../_stubs
           cp -r _stubs/. ../_stubs/
 
       - name: Set Swap Space
@@ -2334,7 +2348,9 @@ jobs:
       - name: Prepare vendored cargo patch crates
         shell: bash
         run: |
+          mkdir -p ../_native
           cp -r _native/. ../_native/
+          mkdir -p ../_stubs
           cp -r _stubs/. ../_stubs/
 
       - name: Set Swap Space
@@ -2676,7 +2692,9 @@ jobs:
       - name: Prepare vendored cargo patch crates
         shell: bash
         run: |
+          mkdir -p ../_native
           cp -r _native/. ../_native/
+          mkdir -p ../_stubs
           cp -r _stubs/. ../_stubs/
 
       - name: Modify vcpkg.json for armv7
@@ -2899,7 +2917,9 @@ jobs:
       - name: Prepare vendored cargo patch crates
         shell: bash
         run: |
+          mkdir -p ../_native
           cp -r _native/. ../_native/
+          mkdir -p ../_stubs
           cp -r _stubs/. ../_stubs/
 
       - name: Download Binary
@@ -2981,7 +3001,9 @@ jobs:
       - name: Prepare vendored cargo patch crates
         shell: bash
         run: |
+          mkdir -p ../_native
           cp -r _native/. ../_native/
+          mkdir -p ../_stubs
           cp -r _stubs/. ../_stubs/
 
       - name: Download Binary
@@ -3049,7 +3071,9 @@ jobs:
       - name: Prepare vendored cargo patch crates
         shell: bash
         run: |
+          mkdir -p ../_native
           cp -r _native/. ../_native/
+          mkdir -p ../_stubs
           cp -r _stubs/. ../_stubs/
 
       - name: Prepare env
