@@ -198,8 +198,8 @@ jobs:
       - name: Prepare vendored cargo patch crates
         shell: bash
         run: |
-          cp -r _native ../_native
-          cp -r _stubs ../_stubs
+          cp -r _native/. ../_native/
+          cp -r _stubs/. ../_stubs/
 
       - name: Restore bridge files
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
@@ -332,7 +332,7 @@ jobs:
 
       - name: Set SODIUM_LIB_DIR (arm64)
         # libsodium-sys ships no arm64 Windows prebuilt lib; point it at the vcpkg-built one
-        # (only for arm64 鈥?leaving it unset lets x64 use the crate's bundled lib).
+        # (only for arm64 閳?leaving it unset lets x64 use the crate's bundled lib).
         if: ${{ matrix.job.arch == 'aarch64' }}
         shell: bash
         run: echo "SODIUM_LIB_DIR=$VCPKG_ROOT/installed/${{ matrix.job.vcpkg-triplet }}/lib" >> "$GITHUB_ENV"
@@ -621,8 +621,8 @@ jobs:
       - name: Prepare vendored cargo patch crates
         shell: bash
         run: |
-          cp -r _native ../_native
-          cp -r _stubs ../_stubs
+          cp -r _native/. ../_native/
+          cp -r _stubs/. ../_stubs/
 
       - name: Install LLVM and Clang
         uses: rustdesk-org/install-llvm-action-32bit@6aa7d9ad3df84dff01cd4596dd0fc880a7f47fce # no release tag; commit 2026-05-26
@@ -838,8 +838,8 @@ jobs:
       - name: Prepare vendored cargo patch crates
         shell: bash
         run: |
-          cp -r _native ../_native
-          cp -r _stubs ../_stubs
+          cp -r _native/. ../_native/
+          cp -r _stubs/. ../_stubs/
 
       - name: Install flutter
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
@@ -973,8 +973,8 @@ jobs:
       - name: Prepare vendored cargo patch crates
         shell: bash
         run: |
-          cp -r _native ../_native
-          cp -r _stubs ../_stubs
+          cp -r _native/. ../_native/
+          cp -r _stubs/. ../_stubs/
 
       - name: Import the codesign cert
         if: env.MACOS_P12_BASE64 != null
@@ -1538,8 +1538,8 @@ jobs:
       - name: Prepare vendored cargo patch crates
         shell: bash
         run: |
-          cp -r _native ../_native
-          cp -r _stubs ../_stubs
+          cp -r _native/. ../_native/
+          cp -r _stubs/. ../_stubs/
 
       - name: Install flutter
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
@@ -1823,8 +1823,8 @@ jobs:
       - name: Prepare vendored cargo patch crates
         shell: bash
         run: |
-          cp -r _native ../_native
-          cp -r _stubs ../_stubs
+          cp -r _native/. ../_native/
+          cp -r _stubs/. ../_stubs/
 
       - name: Install flutter
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
@@ -2002,8 +2002,8 @@ jobs:
       - name: Prepare vendored cargo patch crates
         shell: bash
         run: |
-          cp -r _native ../_native
-          cp -r _stubs ../_stubs
+          cp -r _native/. ../_native/
+          cp -r _stubs/. ../_stubs/
 
       - name: Set Swap Space
         uses: pierotofy/set-swap-space@49819abfb41bd9b44fb781159c033dba90353a7c # v1.0
@@ -2334,8 +2334,8 @@ jobs:
       - name: Prepare vendored cargo patch crates
         shell: bash
         run: |
-          cp -r _native ../_native
-          cp -r _stubs ../_stubs
+          cp -r _native/. ../_native/
+          cp -r _stubs/. ../_stubs/
 
       - name: Set Swap Space
         uses: pierotofy/set-swap-space@49819abfb41bd9b44fb781159c033dba90353a7c # v1.0
@@ -2676,8 +2676,8 @@ jobs:
       - name: Prepare vendored cargo patch crates
         shell: bash
         run: |
-          cp -r _native ../_native
-          cp -r _stubs ../_stubs
+          cp -r _native/. ../_native/
+          cp -r _stubs/. ../_stubs/
 
       - name: Modify vcpkg.json for armv7
         if: matrix.job.vcpkg-triplet == 'arm-linux'
@@ -2899,8 +2899,8 @@ jobs:
       - name: Prepare vendored cargo patch crates
         shell: bash
         run: |
-          cp -r _native ../_native
-          cp -r _stubs ../_stubs
+          cp -r _native/. ../_native/
+          cp -r _stubs/. ../_stubs/
 
       - name: Download Binary
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
@@ -2981,8 +2981,8 @@ jobs:
       - name: Prepare vendored cargo patch crates
         shell: bash
         run: |
-          cp -r _native ../_native
-          cp -r _stubs ../_stubs
+          cp -r _native/. ../_native/
+          cp -r _stubs/. ../_stubs/
 
       - name: Download Binary
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
@@ -3049,8 +3049,8 @@ jobs:
       - name: Prepare vendored cargo patch crates
         shell: bash
         run: |
-          cp -r _native ../_native
-          cp -r _stubs ../_stubs
+          cp -r _native/. ../_native/
+          cp -r _stubs/. ../_stubs/
 
       - name: Prepare env
         run: |
